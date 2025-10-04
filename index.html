@@ -1,0 +1,89 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Countdown Timer</title>
+  <script src="https://cdn.tailwindcss.com"></script>
+</head>
+<body class="bg-gradient-to-r from-purple-700 via-indigo-800 to-blue-900 text-white flex flex-col items-center justify-center h-screen">
+
+  <!-- Title -->
+  <h1 class="text-4xl font-extrabold mb-8 flex items-center gap-3">
+    🎉 <span class="bg-clip-text text-transparent bg-gradient-to-r from-yellow-400 via-pink-500 to-red-500">Countdown Timer</span> 🎉
+  </h1>
+
+  <!-- Countdown Container -->
+  <div id="countdown" class="flex gap-6 text-center">
+    <div class="bg-white/10 backdrop-blur-lg rounded-2xl shadow-lg p-6 w-28 hover:scale-105 transform transition">
+      <span id="days" class="block text-4xl font-extrabold">00</span>
+      <span class="text-gray-300 text-sm">Days</span>
+    </div>
+    <div class="bg-white/10 backdrop-blur-lg rounded-2xl shadow-lg p-6 w-28 hover:scale-105 transform transition">
+      <span id="hours" class="block text-4xl font-extrabold">00</span>
+      <span class="text-gray-300 text-sm">Hours</span>
+    </div>
+    <div class="bg-white/10 backdrop-blur-lg rounded-2xl shadow-lg p-6 w-28 hover:scale-105 transform transition">
+      <span id="minutes" class="block text-4xl font-extrabold">00</span>
+      <span class="text-gray-300 text-sm">Minutes</span>
+    </div>
+    <div class="bg-white/10 backdrop-blur-lg rounded-2xl shadow-lg p-6 w-28 hover:scale-105 transform transition">
+      <span id="seconds" class="block text-4xl font-extrabold">00</span>
+      <span class="text-gray-300 text-sm">Seconds</span>
+    </div>
+  </div>
+
+  <!-- Controls -->
+  <div class="mt-8 flex gap-4">
+    <button id="pauseBtn" class="px-5 py-2 bg-yellow-500 rounded-lg font-semibold shadow-md hover:bg-yellow-600 transition">⏸ Pause</button>
+    <button id="resumeBtn" class="px-5 py-2 bg-green-500 rounded-lg font-semibold shadow-md hover:bg-green-600 transition">▶ Resume</button>
+  </div>
+
+  <!-- Message -->
+  <div id="message" class="mt-6 text-3xl font-bold hidden text-green-300 animate-bounce"></div>
+
+  <script>
+    // Set target date (You can change it or take input)
+    const eventDate = new Date("2025-12-31T23:59:59").getTime();
+
+    let timer; // interval reference
+    let paused = false;
+
+    function startCountdown() {
+      timer = setInterval(updateCountdown, 1000);
+    }
+
+    function updateCountdown() {
+      if (paused) return;
+
+      const now = new Date().getTime();
+      const distance = eventDate - now;
+
+      if (distance <= 0) {
+        clearInterval(timer);
+        document.getElementById("countdown").style.display = "none";
+        document.getElementById("message").innerText = "🎊 Event Live! 🎊";
+        document.getElementById("message").classList.remove("hidden");
+        return;
+      }
+
+      const days = Math.floor(distance / (1000 * 60 * 60 * 24));
+      const hours = Math.floor((distance % (1000 * 60 * 60 * 24)) / (1000 * 60 * 60));
+      const minutes = Math.floor((distance % (1000 * 60 * 60)) / (1000 * 60));
+      const seconds = Math.floor((distance % (1000 * 60)) / 1000);
+
+      document.getElementById("days").innerText = days.toString().padStart(2, "0");
+      document.getElementById("hours").innerText = hours.toString().padStart(2, "0");
+      document.getElementById("minutes").innerText = minutes.toString().padStart(2, "0");
+      document.getElementById("seconds").innerText = seconds.toString().padStart(2, "0");
+    }
+
+    // Pause & Resume
+    document.getElementById("pauseBtn").addEventListener("click", () => { paused = true; });
+    document.getElementById("resumeBtn").addEventListener("click", () => { paused = false; });
+
+    // Start countdown
+    startCountdown();
+  </script>
+</body>
+</html>
